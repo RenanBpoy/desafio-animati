@@ -72,5 +72,6 @@ Para rodar apenas os testes unitários, sem precisar do banco:
 - Auxílio na definição do tratamento e retorno de erros da API.
 - Auxílio na definição e escrita dos testes unitários a partir dos critérios de aceite do enunciado.
 - Apoio na organização e revisão do README.
+- Escrita dos testes de integração com o Postgresql
 
 ## O que faria com mais tempo
