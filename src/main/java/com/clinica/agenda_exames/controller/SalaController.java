@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import java.util.List;
 
 @RestController
 @RequestMapping("/salas")
@@ -23,5 +25,10 @@ public class SalaController {
     public ResponseEntity<SalaResponse> cadastrar(@Valid @RequestBody SalaRequest request) {
         SalaResponse response = salaService.cadastrar(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<SalaResponse>> listar() {
+        return ResponseEntity.ok(salaService.listar());
     }
 }

@@ -9,6 +9,7 @@
 - Maven com Maven Wrapper
 - Lombok
 - JUnit 5 e Mockito
+- Angular 21 e PrimeNG
 
 ## Como subir o banco e rodar a aplicação
 
@@ -26,6 +27,21 @@
 ```
 
 A API fica disponível em `http://localhost:8080`.
+
+## Como rodar o frontend
+
+Com o backend rodando em `http://localhost:8080` e o Node.js instalado, execute na pasta `frontend`:
+
+```bash
+npm install --legacy-peer-deps
+npm start
+```
+
+A tela da agenda fica disponível em `http://localhost:4200`.
+
+## Popular banco
+
+Para popular o banco com os dados de exemplo do desafio, basta rodar o script `popula_db.sql` na database `agenda_exames`.
 
 ## Como rodar os testes
 
@@ -52,6 +68,7 @@ Para rodar apenas os testes unitários, sem precisar do banco:
 | `POST` | `/agendamentos` | Cria um agendamento |
 | `PATCH` | `/agendamentos/{id}/status` | Altera o status do agendamento; `motivoCancelamento` é obrigatório ao cancelar |
 | `GET` | `/agendamentos?data=2027-12-10&salaId=1&status=AGENDADO&page=0&size=20` | Lista a agenda do dia paginada; `salaId` e `status` são opcionais |
+| `GET` | `/salas` | Lista as salas cadastradas para o filtro no frontend |
 
 ## Documentação OpenAPI / Swagger
 
@@ -72,6 +89,12 @@ Para rodar apenas os testes unitários, sem precisar do banco:
 - Auxílio na definição do tratamento e retorno de erros da API.
 - Auxílio na definição e escrita dos testes unitários a partir dos critérios de aceite do enunciado.
 - Apoio na organização e revisão do README.
-- Escrita dos testes de integração com o Postgresql
+- Escrita dos testes de integração com o PostgreSQL.
+- Geração do HTML e CSS da tela simples em Angular com PrimeNG.
 
 ## O que faria com mais tempo
+
+- Adicionar um `docker-compose.yml` para subir o PostgreSQL com um comando.
+- Criar endpoints para editar e listar pacientes e tipos de exame.
+- Expandir o frontend para cadastrar agendamentos e alterar status pela tela.
+- Adicionar autenticação na API para realizar as ações.

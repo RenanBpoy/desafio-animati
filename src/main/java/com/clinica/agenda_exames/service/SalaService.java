@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class SalaService {
@@ -27,5 +29,12 @@ public class SalaService {
 
         Sala salva = salaRepository.save(sala);
         return new SalaResponse(salva);
+    }
+
+    @Transactional(readOnly = true)
+    public List<SalaResponse> listar() {
+        return salaRepository.findAll().stream()
+                .map(sala -> new SalaResponse(sala))
+                .toList();
     }
 }

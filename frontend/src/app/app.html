@@ -1,0 +1,98 @@
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>Agenda de Exames</h1>
+      <p>Consulte os agendamentos do dia e filtre por sala</p>
+    </div>
+  </header>
+
+  <section class="filtros">
+    <div class="campo">
+      <label for="data">Data</label>
+      <input
+        id="data"
+        type="date"
+        class="input-data"
+        [(ngModel)]="dataSelecionada"
+        (ngModelChange)="buscarAgenda()"
+      />
+    </div>
+
+    <div class="campo campo-sala">
+      <label for="sala">Sala</label>
+      <p-select
+        inputId="sala"
+        [options]="salas()"
+        optionLabel="nome"
+        optionValue="id"
+        [(ngModel)]="salaSelecionada"
+        (ngModelChange)="buscarAgenda()"
+        placeholder="Todas as salas"
+        [showClear]="true"
+        class="select-sala"
+      />
+    </div>
+
+    <div class="campo-acao">
+      <p-button
+        label="Atualizar"
+        icon="pi pi-refresh"
+        (onClick)="buscarAgenda()"
+        [loading]="carregando()"
+      />
+    </div>
+  </section>
+
+  @if (erro()) {
+    <div class="alerta-erro">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span>{{ erro() }}</span>
+    </div>
+  }
+
+  <section class="card-tabela">
+    <p-table
+      [value]="agendamentos()"
+      [loading]="carregando()"
+      [tableStyle]="{ 'min-width': '48rem' }"
+      stripedRows
+    >
+      <ng-template #header>
+        <tr>
+          <th>Horário</th>
+          <th>Paciente</th>
+          <th>Sala</th>
+          <th>Exame</th>
+          <th>Status</th>
+          <th>Observação</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-item>
+        <tr>
+          <td class="horario">
+            {{ item.inicio | date: 'HH:mm' }} - {{ item.fim | date: 'HH:mm' }}
+          </td>
+          <td>{{ item.paciente.nome }}</td>
+          <td>{{ item.sala.nome }}</td>
+          <td>
+            {{ item.tipoExame.nome }}
+            <span class="duracao">({{ item.tipoExame.duracaoMinutos }} min)</span>
+          </td>
+          <td>
+            <p-tag [value]="item.status" [severity]="corDoStatus(item.status)" />
+          </td>
+          <td class="motivo">{{ item.motivoCancelamento || '—' }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6" class="vazio">
+            Nenhum agendamento encontrado para esta data e sala.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</div>
